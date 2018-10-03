@@ -1,1 +1,1 @@
-![Tagless data model](https://drive.google.com/file/d/1ZkSsJ-vQc0o7OZzaaeqCK-jtdQ9gugaJ/view?usp=sharing)
+![Tagless data model](https://user-images.githubusercontent.com/25765708/46418060-3d412200-c72b-11e8-9b1e-902890287771.png)

@@ -1,0 +1,1 @@
+![Tagless data model](https://drive.google.com/file/d/1ZkSsJ-vQc0o7OZzaaeqCK-jtdQ9gugaJ/view?usp=sharing)

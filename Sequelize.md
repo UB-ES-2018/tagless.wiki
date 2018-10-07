@@ -17,8 +17,10 @@ npm install -D sequelize-cli, esto te permitirá usar cli solo en tu proyecto y 
   Una vez realizado el setup (partiendo de la base de que ya se ha inicializado el proyecto con sequelize-cli: esto lo sabrás porque habrá un directiorio migrations, config de environments (por defecto dev, test y production) ) crear nuevos modelos resulta ser una tarea sumamente sencilla.
 
 Ejemplo: Crear la clase Thread, con atributos id (type string), title (type string), description (type string). 
-Volvemos a la consola y ejecutamos el siguiente comando:
-  >sequelize model:generate --name Thread --attributes title:string,description:string
+Volvemos a la consola y ejecutamos el siguiente comando
+
+sequelize model:generate --name Thread --attributes title:string,description:string
+
 Un nuevo archivo de migración se incluirá al projecto, así como una clase thread.js en el folder denominado "models".
 
 ¿Quieres mapear la nueva entidad a tu base de datos?

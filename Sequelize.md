@@ -3,9 +3,9 @@ Se trata de un módulo de ORM (del inglés Object Relational Mapping). Nos facil
 ¿Setup?
 
 Abre tu consola y ejecuta los siguientes comandos:
-   ">"npm install --save sequelize 
-   ">"npm install --save mysql2
-   ">"npm install -g sequelize-cli (¿tienes problemas ejecutando esta instrucción?, entonces dirigite al proyecto y  ejecuta: >npm install -D sequelize-cli, esto te permitirá usar cli solo en tu proyecto y no de forma global)
+>npm install --save sequelize 
+>npm install --save mysql2
+>npm install -g sequelize-cli (¿tienes problemas ejecutando esta instrucción?, entonces dirigite al proyecto y  ejecuta: >npm install -D sequelize-cli, esto te permitirá usar cli solo en tu proyecto y no de forma global)
 
 ¿Cómo puedo crear un nuevo modelo usando sequelize?
 

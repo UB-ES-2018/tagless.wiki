@@ -5,6 +5,7 @@ Thread[
 "title": string,
 "autor": autor
 ]
+
 Autor[
 "id":int,
 "username": string

@@ -11,8 +11,8 @@ Equipo de frontend:
             ...
            -[URIN] (Describe los datos que se esperan de respuesta de la uriN, tipos de datos, formato, etc)
 
--[OPCIONAL] Espeficaciones UI Design plasmadas en una nueva page WIKI, navegación entre componentes, dibujos,
-convenciones respecto a css style, etc. Nombre de la page <TaskName>_UIDesign
+-[OPCIONAL] Especificaciones UI Design plasmadas en una nueva page WIKI, navegación entre componentes, dibujos,
+convenciones respecto a css style, etc. Nombre de la page TaskName_UIDesign
 
 Equipo de backend
 

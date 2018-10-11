@@ -20,7 +20,7 @@ Equipo de backend
 
 -Los modelos se generarán siempre usando sequelize-cli.
 
-Dairy Meeting: 15:30 - 16:00 (lunes,martes,jueves)
+Dairy Meeting: 20:00 de lunes a viernes
 
 
   

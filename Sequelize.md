@@ -33,6 +33,33 @@ Volvemos pues a la consola y ejecutado el siguiente comando:
 Importante: siempre add to Git los archivos de migración o la base de datos de nuestros compañeros no se actualizará
 satisfactoriamente. 
 
+[Incluido 13/10/2018]
+
+¿Cómo modifico una entidad?
+
+Ya sea que quieras remover/añadir o modificar el tipo de alguno/s de los atributos de una entidad ya generada por
+sequelize-cli será necesario que generes un archivo de migración e implementes la modificación correspondiente usando queryInterface. 
+
+Ejemplo: Tengo la entidad Comment con los siguientes atributos: id (type INTEGER), creationDate (type DATE) y description (type STRING) y quiero incluir un nuevo atributo denominado userId type: INTEGER.
+En models/Comment.js incluiría el atributo.
+Usando sequelize-cli generaría el archivo de migración con el siguiente comando:
+
+sequelize migration:generate --name [NameMigration]
+
+en este caso [NameMigration] podría ser por ejemplo AddUserIdToComment o similar, cuanto más comprensible mejor.
+Una vez ejecutado el comando un nuevo archivo aparecerá en migrations folder. Éste contiene la definiciíon de 
+un par de métodos: UP, DOWN. Permiten aplicar la migración y deshacerla respectivamente.
+
+sequelize db:migrate aplica el método UP, sequelize migrate:db:undo por el contrario deshace la migración aplicando el método DOWN. Es por este motivo en este ejemplo UP debe añadir una nueva columna llamada 'userId' del tipo STRING a la table 'Comments' y el método DOWN eliminar dicha columna pues este es el behaviour que se espera.
+
+Dentro de UP hallariamos el siguiente código:
+
+return queryInterface.addColumn('Comments', 'userId', { type: Sequelize.STRING });
+
+Dentro de DOWN hallariamos el siguiente código:
+
+return queryInterface.removeColumn('Comments', 'userId'); 
+
 La documentación sobre sequelize y su uso será extendido próximamente en la WIKI. 
 
 [Webs recomendadas]

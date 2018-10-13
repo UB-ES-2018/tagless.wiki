@@ -22,7 +22,7 @@ Equipo de backend
 
 [Incluido 13/10/2018]
 - Las modificaciones en las entidades deben ir acompañadas de la generación de un archivo de migración que permita
-hacer y deshacer la actualización de la entidad. Para más iformación checkear WIKI Sequelize: ¿Como modificar una entidad?
+  hacer y deshacer la actualización de la entidad. Para más iformación checkear WIKI Sequelize: ¿Como modificar una     entidad?
 
 Dairy Meeting: 20:00 de lunes a viernes
 

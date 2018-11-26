@@ -54,10 +54,8 @@ de forma directa o indirecta el resto de métodos definidos en el archivo. Lo m�
 comprender que lo que hace es: 1. Leer el nombre de los archivos definidos en el folder "models",
 2. Parse y genera los nombres de las entidades y de las tablas en la base de datos (¡IMPORTANTE! Esto
 funciona porque seguimos convenciones, Sequelize genera por defecto nombres de tabla que son el plural
-y del nombre de la entidad, sin convenciones este método se iría al traste), 3. Query en base de datos, 
-toma todos los datos de cada entidad, 4. Construye los índices y pushea los datos en un array denominado
-bulk, 5. Aplica el método de client elasticsearch denominado igual que el array, esto es, bulk y 
-acaban en la base de datos de elastic.
+del nombre de la entidad, sin convenciones este método se iría al traste), 3. Delete y create de indexs,  4. Query en base de datos, toma todos los datos de cada entidad, 5. Construye los índices y pushea los datos 
+en un array denominado bulk, 6. Aplica el método de client elasticsearch denominado igual que el array, esto es, bulk y acaban en la base de datos de elastic.
 
 Esta implementación supone que nos olvidamos de actualizar una función de mapping que depende de los atributos
 de las entidades, de nuevas entidades, o entidades que se eliminen etc... Se trata de un mapping dinámico 

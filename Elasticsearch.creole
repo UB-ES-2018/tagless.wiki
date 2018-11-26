@@ -31,6 +31,13 @@ User1.description = "Alegre y divertido", User2.description = "Me gusta el cine 
 User3.description = "Bipolar, alegre y triste". Si hiciésemos una búsqueda por la palabra "alegre", elastic
 hallaría dos hits, User1 y User3, les asignaría un score y serían devueltos como un diccionario.
 
+Cuando un atributo se define como keyword, los hits serán aquellos documentos que igualen el valor únicamente,
+la similaridad no importará, valor buscado y valor del documentos hiteado deben coincidir.
+
+El concepto de **mappeo** es el de declarar cómo debe entender elasticsearch los tipos de los atributos
+del documeto que se quiere insertar en elastic. Por defecto usa mapping dinámico [7], pero a veces no resulta
+del todo útil y en estos casos es preferible hacer un "mapping custom" y así controlar el tipado.
+ 
 * **¿Cuál es el setup?**
 
  La última versión estable de Elasticsearch [6]. Descargar y continuar el tutorial mostrado en la web,
@@ -94,3 +101,8 @@ Links:
 [5] https://www.compose.com/articles/how-scoring-works-in-elasticsearch/
 
 [6] https://www.elastic.co/downloads/elasticsearch
+
+[7] https://www.elastic.co/guide/en/elasticsearch/reference/current/dynamic-mapping.html
+
+[8] https://www.compose.com/articles/getting-started-with-elasticsearch-and-node/ La Guía que he seguido, contiene algunos anacronismos por la versión de elastic usada en el tutorial y la actualmente usada pero
+es muy bueno y muy útil para comprender lo más básico, lo recomiento mucho.

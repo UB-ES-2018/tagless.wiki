@@ -1,6 +1,6 @@
 Todas las rutas llevaran el prefijo <b>/API</b>.
 
-En el perfil de usuario podreis encontrar la API que se otorga al registrarse. 
+En el perfil de usuario podréis encontrar la API que se otorga al registrarse. 
 
 Entonces, tenemos en la carpeta API dentro de API-file.js todas las funciones que podran ser usadas:
 

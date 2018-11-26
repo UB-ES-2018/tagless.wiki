@@ -1,0 +1,98 @@
+Bien, tienes un café a mano? Preparátelo y comenzamos. 
+
+* **¿Qué es Elasticsearch?**
+  
+  Elasticsearch es un producto de la compañía Elastic, ésta ofrece a su vez otros tales como: Kibana, 
+  Logstash,...  más información en [1]. La wikipedia ya propone un breve 
+  y útil descripción sobre la tool describiéndola como sigue: //**Elasticsearch es un servidor de búsqueda basado 
+  en Lucene. Provee un motor de búsqueda de texto completo, distribuido y con capacidad de multi-tenencia con una 
+  interfaz web RESTful y con documentos JSON**//, para más información [2].
+
+* **¿Qué nos permite Elasticsearch?**
+
+  Podremos buscar documentos con una mayor velocidad si manejamos correctamente el mapping (concepto que explicaré más adelante), así como realizar queries y usar el rankeo que produce el análisis de textos con
+el que trabaja elastic (Lucene's Practical Scoring Function, [3]).
+
+ Cuantos más datos manejemos mayor será la distancia entre la eficiencia resultante de usar MySQL y Elasticsearch,
+y aunque es posible que en ningún momento manejemos suficiente cantidad de datos como para notar diferencia
+significativa, con miras a proyectos de mayor dimensión el familiarizarnos con una tool tan frecuentemente
+utilizada no se puede percibir más que como un valor añadido.
+
+Elasticsearch trabaja con sus propios tipos de datos los cuales están documentados en [4], eso significa
+que todo y que algunas categorías no coincidan con las definiciones de nuestros modelos, al incluir estos
+al database de elasticsearch, cada atributo caerá en una categoría de las ya mencionadas.
+Entre todos ellos hay un par especialmente interesantes: text y keyword. Cuando se realiza una query sobre
+los atributos de tipos "text" los hits (los aciertos de la query) se rankean según un score (para más 
+información sobre dicho score [5]). Encuentra como "hits" todos aquellos documentos que comparten en el valor del atributo "text" el string definido, y este string aparece una o más veces en el valor del atributo.
+
+Ejemplo:  Model User, contiene un atributo tipo description tipo string, almacenado en elastisearch como "text".
+De este modelo tenemos tres documentos User1, User2, User3. Cada uno con una description, supongamos que:
+User1.description = "Alegre y divertido", User2.description = "Me gusta el cine de fantasía", 
+User3.description = "Bipolar, alegre y triste". Si hiciésemos una búsqueda por la palabra "alegre", elastic
+hallaría dos hits, User1 y User3, les asignaría un score y serían devueltos como un diccionario.
+
+* **¿Cuál es el setup?**
+
+ La última versión estable de Elasticsearch [6]. Descargar y continuar el tutorial mostrado en la web,
+es sencillo.
+
+* **¿Cuantas formas hay de implementarlo? ¿Cómo he implementado Elasticsearch?**
+
+Hay dos formas significativamente distintas de enfocar la implementación de Elasticsearch en cuanto
+al sincronismo o no, si es que se usa una base de datos externa a Elasticsearch, que es nuestro caso usando MySQL.
+El sincronismo entre la base de datos que se usa y elastic puede ser a "TIEMPO REAL" o "PROGRAMADO".
+En el primer caso toda llamada create/update/delete en la db genera una llamada equivalente a elastic.
+El primer caso no excluye el mapeo programado, puesto que algunas llamadas podrían fallar, cercionarse
+por entero de que elastic está actualizado siempre podría requerir un mapeo cada cierto tiempo a parte 
+de las actualizaciones a tiempo real.
+Usar un job (node-cron o similares) o una third-party como Logstash también pueden ser con la correcta
+configuración una herramienta para programar volcado de datos de una base de datos a elastic. 
+
+La implementación del mapping es Síncrona. He implementado un método que se halla en 
+config/elasticsearch/elasticsearchMain denominado mapElasticsearch. Este método usa prácticamente
+de forma directa o indirecta el resto de métodos definidos en el archivo. Lo más importante es 
+comprender que lo que hace es: 1. Leer el nombre de los archivos definidos en el folder "models",
+2. Parse y genera los nombres de las entidades y de las tablas en la base de datos (¡IMPORTANTE! Esto
+funciona porque seguimos convenciones, Sequelize genera por defecto nombres de tabla que son el plural
+y del nombre de la entidad, sin convenciones este método se iría al traste), 3. Query en base de datos, 
+toma todos los datos de cada entidad, 4. Construye los índices y pushea los datos en un array denominado
+bulk, 5. Aplica el método de client elasticsearch denominado igual que el array, esto es, bulk y 
+acaban en la base de datos de elastic.
+
+Esta implementación supone que nos olvidamos de actualizar una función de mapping que depende de los atributos
+de las entidades, de nuevas entidades, o entidades que se eliminen etc... Se trata de un mapping dinámico 
+que se adaptará a la situación de models y vuestra database, hay tantos trys y catchs que no os preocupéis
+si en models hay algunas entidad sin table o problemas similares, pero el funcionamiento supondrá que las hay
+por ¡CONVENCIÓN!. 
+
+* **¿Cómo añadir un documento?**
+
+ Método create del cliente de elasticsearch, config/elasticsearch/elasticsearchMain, method addDocument,
+en el header del método hay un ejemplo.
+
+* **¿Cómo actualizar un documento?**
+
+ Método create del cliente de elasticsearch, los documentos de elastic contienen una property llamada "version",
+crear un documento en elastic con el mismo índice e identificador equivale a incluir una nueva versión de 
+un documento ya existente en elastic, esto es, la property versión será incrementada en uno, y el estado 
+del documento pasará de ser "created" a "updated" si es que se trata de la primera actualización.
+ Por este motivo, config/elasticsearch/elasticsearchMain, method addDocument.
+
+* **¿Cómo eliminar un documento?**
+
+ Método delete del cliente de elasticsearch, config/elasticsearch/elasticsearchMain, method delDocument,
+es bastante sencillo de entender su funcionamiento observando los parámetros que requiere.
+
+Links:
+ 
+[1] https://www.elastic.co/products
+
+[2] https://es.wikipedia.org/wiki/Elasticsearch
+
+[3] https://www.elastic.co/guide/en/elasticsearch/guide/current/practical-scoring-function.html
+
+[4] https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html
+
+[5] https://www.compose.com/articles/how-scoring-works-in-elasticsearch/
+
+[6] https://www.elastic.co/downloads/elasticsearch

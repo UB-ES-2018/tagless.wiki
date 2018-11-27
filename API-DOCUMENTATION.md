@@ -16,7 +16,7 @@ Entonces, tenemos en la carpeta API dentro de API-file.js todas las funciones qu
 <li> <b>GET</b> /API/threads </li>
 <p>Devuelve todos los threads independientemente del user logueado</p>
 
-<li> <b>GET</b> /API/user/username/:user/threads </li>
+<li> <b>GET</b> /API/user/username/:username/threads </li>
 <p>Devuelve todos los threads del usuario :user que se pasa en la url.</p>
 
 <li> <b>GET</b> /API/thread/:id </li>

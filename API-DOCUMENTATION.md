@@ -4,10 +4,10 @@ En el perfil de usuario podréis encontrar la API que se otorga al registrarse.
 
 Entonces, tenemos en la carpeta API dentro de API-file.js todas las funciones que podran ser usadas:
 <p><b>USAR API-KEY EN TODAS LAS REQUEST</b></p>
-<li> <b>GET</b> /API/username/:user </li>
+<li> <b>GET</b> /API/user/username/:user </li>
 <p>Devuelve toda la informacion del usuario buscado por nombre de usuario :user   </p>
 
-<li> <b>GET</b> /API/id/:user </li>
+<li> <b>GET</b> /API/user/id/:user </li>
 <p>Devuelve toda la informacion del usuario buscado por su identificador :id </p>
 
 <li> <b>GET </b> /API/user/id/:user/activity </li>

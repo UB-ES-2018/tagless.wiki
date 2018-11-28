@@ -43,6 +43,9 @@ del todo útil y en estos casos es preferible hacer un "mapping custom" y así c
  La última versión estable de Elasticsearch [6]. Descargar y continuar el tutorial mostrado en la web,
 es sencillo.
 
+* **Setup en Debian/Ubuntu como daemon**
+ Descarga el fichero del punto anterior. Ejecutar "sudo dpkg -i elasticsearch-6.5.1.deb". Una vez instalado, habilitar el servicio como "sudo service elasticsearch start/restart/stop"
+
 * **¿Cuantas formas hay de implementarlo? ¿Cómo he implementado Elasticsearch?**
 
 Hay dos formas significativamente distintas de enfocar la implementación de Elasticsearch en cuanto
